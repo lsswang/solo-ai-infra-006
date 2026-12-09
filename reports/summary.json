@@ -1,0 +1,135 @@
+{
+  "contract": {
+    "objective": "同柜确认配对为正例、其余有效标本/说明为竞争候选的双向对称 InfoNCE",
+    "initial_model": "FP64 双编码器，Glorot 均匀初始化（种子 20261209），零偏置，tau=0.07",
+    "update": "普通 SGD lr=0.05，无动量/权重衰减；逻辑更新=一个柜完整有效候选范围",
+    "tolerance_fp64": 1e-08,
+    "rounds": 4
+  },
+  "dataset": {
+    "n_cabinets": 15,
+    "n_trainable_cabinets_round1": 12,
+    "max_pairs_per_cabinet": 24
+  },
+  "weight_consistency_fp64_max_abs_diff": {
+    "interleaved": 1.458277942845143e-13,
+    "micro": 4.363176486776865e-14
+  },
+  "control_experiment": {
+    "cid": "c01",
+    "perturbed_ref": "c01-dx01",
+    "grad_changed": true,
+    "grad_max_abs_delta": 0.14871577510164968,
+    "order_changed": true,
+    "baseline_order": [
+      "c01-s00>c01-d00",
+      "c01-s00>c01-d01",
+      "c01-s00>c01-dx00",
+      "c01-s00>c01-dx01",
+      "c01-s00>c01-dx02",
+      "c01-s01>c01-d01",
+      "c01-s01>c01-d00",
+      "c01-s01>c01-dx00",
+      "c01-s01>c01-dx01",
+      "c01-s01>c01-dx02",
+      "c01-sx00>c01-d01",
+      "c01-sx00>c01-dx02",
+      "c01-sx00>c01-dx01",
+      "c01-sx00>c01-dx00",
+      "c01-sx00>c01-d00",
+      "c01-sx01>c01-d01",
+      "c01-sx01>c01-dx00",
+      "c01-sx01>c01-dx01",
+      "c01-sx01>c01-d00",
+      "c01-sx01>c01-dx02"
+    ],
+    "perturbed_order": [
+      "c01-s00>c01-d00",
+      "c01-s00>c01-d01",
+      "c01-s00>c01-dx01",
+      "c01-s00>c01-dx00",
+      "c01-s00>c01-dx02",
+      "c01-s01>c01-d01",
+      "c01-s01>c01-dx01",
+      "c01-s01>c01-d00",
+      "c01-s01>c01-dx00",
+      "c01-s01>c01-dx02",
+      "c01-sx00>c01-d01",
+      "c01-sx00>c01-dx02",
+      "c01-sx00>c01-dx01",
+      "c01-sx00>c01-dx00",
+      "c01-sx00>c01-d00",
+      "c01-sx01>c01-d01",
+      "c01-sx01>c01-dx00",
+      "c01-sx01>c01-dx01",
+      "c01-sx01>c01-d00",
+      "c01-sx01>c01-dx02"
+    ],
+    "explanation": "仅改动跨进程候选 c01-dx01（归属工作进程1的未配对说明）：它参与图找文 softmax 分母与文找图列 softmax，故相似度 Z、dZ 及两侧编码器梯度联动变化；训练后权重改变，质检排名随之改变，变化完全由该候选进入竞争范围解释。"
+  },
+  "scale_measurements": [
+    {
+      "n_cabinets": 4,
+      "n_trainable": 4,
+      "n_pairs_total": 14,
+      "exchanged_bytes": 16436,
+      "peak_temp_bytes_per_worker": 15232,
+      "rss_peak_kb_two_workers": 85080,
+      "max_weight_diff": 3.885780586188048e-16,
+      "max_grad_diff": 5.329070518200751e-15,
+      "max_loss_abs_diff": 5.329070518200751e-15
+    },
+    {
+      "n_cabinets": 8,
+      "n_trainable": 8,
+      "n_pairs_total": 60,
+      "exchanged_bytes": 53284,
+      "peak_temp_bytes_per_worker": 42592,
+      "rss_peak_kb_two_workers": 84952,
+      "max_weight_diff": 9.992007221626409e-16,
+      "max_grad_diff": 1.9984014443252818e-14,
+      "max_loss_abs_diff": 1.0658141036401503e-14
+    },
+    {
+      "n_cabinets": 14,
+      "n_trainable": 12,
+      "n_pairs_total": 114,
+      "exchanged_bytes": 96612,
+      "peak_temp_bytes_per_worker": 69952,
+      "rss_peak_kb_two_workers": 85208,
+      "max_weight_diff": 1.27675647831893e-15,
+      "max_grad_diff": 2.7533531010703882e-14,
+      "max_loss_abs_diff": 1.199040866595169e-14
+    }
+  ],
+  "timed_trials": [
+    {
+      "trial": 1,
+      "elapsed_seconds": 1.6634158349988866,
+      "rss_peak_bytes_two_workers": 80199680
+    },
+    {
+      "trial": 2,
+      "elapsed_seconds": 1.077041647000442,
+      "rss_peak_bytes_two_workers": 86786048
+    },
+    {
+      "trial": 3,
+      "elapsed_seconds": 1.2886825909990876,
+      "rss_peak_bytes_two_workers": 87179264
+    }
+  ],
+  "gates": {
+    "fp64_diff_le_1e-8": true,
+    "control_grad_changed": true,
+    "control_order_changed": true,
+    "three_runs_each_le_20s": true,
+    "rss_total_le_1_25GiB": true,
+    "at_least_12_cabinets": true,
+    "at_least_12_trainable": true
+  },
+  "observed": {
+    "max_elapsed_seconds": 1.6634158349988866,
+    "max_rss_ratio_of_limit": 0.06495361328125
+  }
+}
